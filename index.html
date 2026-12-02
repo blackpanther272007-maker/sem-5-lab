@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI &amp; Deep Learning Lab – Code &amp; Output</title>
+  <title>Generative AI Lab – Code &amp; Output</title>
   <style>
     :root {
       --bg-page: #f7f6f2;
       --bg-card: #ffffff;
-      --bg-subtle: #eef2ff;
-      --primary: #312e81;
-      --primary-hover: #1e1b4b;
-      --primary-soft: #e0e7ff;
-      --genai-primary: #5b21b6;
-      --genai-soft: #ede9fe;
+      --bg-subtle: #f5f3ff;
+      --primary: #5b21b6;
+      --primary-hover: #4c1d95;
+      --primary-soft: #ede9fe;
       --text-main: #1e293b;
       --text-muted: #475569;
       --border: #e2e8f0;
@@ -25,18 +24,11 @@
       --term-text: #86efac;
       --success: #15803d;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 20px rgba(49, 46, 129, 0.08);
+      --shadow-md: 0 6px 20px rgba(91, 33, 182, 0.08);
       --radius: 12px;
       --radius-sm: 8px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
-    }
-
-    body.mode-genai {
-      --primary: var(--genai-primary);
-      --primary-hover: #4c1d95;
-      --primary-soft: var(--genai-soft);
-      --bg-subtle: #f5f3ff;
     }
 
     *,
@@ -469,6 +461,8 @@
 
     .output-box pre {
       color: var(--term-text);
+      max-height: 360px;
+      overflow-y: auto;
     }
 
     code {
@@ -476,12 +470,33 @@
       white-space: pre;
     }
 
+    .output-box code {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     /* Python Syntax Highlighting */
-    .py-kw { color: #c084fc; font-weight: 600; }
-    .py-bi { color: #60a5fa; }
-    .py-str { color: #86efac; }
-    .py-num { color: #fbbf24; }
-    .py-com { color: #94a3b8; font-style: italic; }
+    .py-kw {
+      color: #c084fc;
+      font-weight: 600;
+    }
+
+    .py-bi {
+      color: #60a5fa;
+    }
+
+    .py-str {
+      color: #86efac;
+    }
+
+    .py-num {
+      color: #fbbf24;
+    }
+
+    .py-com {
+      color: #94a3b8;
+      font-style: italic;
+    }
 
     .empty-state {
       display: none;
@@ -611,30 +626,15 @@
     }
   </style>
 </head>
+
 <body id="top">
   <header class="site-header">
     <div class="container header-inner">
       <div class="header-brand">
-        <h1 id="labTitle">Deep Learning Lab</h1>
+        <h1 id="labTitle">Generative AI Lab</h1>
         <p class="header-subtitle" id="labSubtitle">Code &amp; Output</p>
       </div>
       <div class="header-meta">
-        <div class="lab-switcher" role="tablist" aria-label="Switch Lab">
-          <button
-            type="button"
-            class="lab-switch-btn active"
-            role="tab"
-            aria-selected="true"
-            data-target="dl"
-          >Deep Learning Lab</button>
-          <button
-            type="button"
-            class="lab-switch-btn"
-            role="tab"
-            aria-selected="false"
-            data-target="genai"
-          >Generative AI Lab</button>
-        </div>
         <div class="total-badge">Total Experiments: 10</div>
       </div>
     </div>
@@ -644,13 +644,8 @@
     <section class="controls-bar" aria-label="Search and Controls">
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">&#128269;</span>
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search by experiment number or title..."
-          aria-label="Search experiments by number or title"
-        />
+        <input type="search" id="searchInput" class="search-input" placeholder="Search by experiment number or title..."
+          aria-label="Search experiments by number or title" />
       </div>
       <div class="controls-actions">
         <span class="match-count" id="matchCount">10 / 10</span>
@@ -659,20 +654,8 @@
       </div>
     </section>
 
-    <!-- Quick Navigation: Deep Learning Lab -->
-    <nav class="quick-nav" id="quickNav-dl" aria-label="Deep Learning Experiments Index">
-      <a class="quick-link" href="#dl-exp-1">1. Forward Pass</a>
-      <a class="quick-link" href="#dl-exp-2">2. Backpropagation</a>
-      <a class="quick-link" href="#dl-exp-3">3. Adam Optimizer</a>
-      <a class="quick-link" href="#dl-exp-4">4. Gradient Verification</a>
-      <a class="quick-link" href="#dl-exp-5">5. Modular PyTorch</a>
-      <a class="quick-link" href="#dl-exp-6">6. CNN</a>
-      <a class="quick-link" href="#dl-exp-9">7. Lightning</a>
-      <a class="quick-link" href="#dl-exp-10">8. ResNet</a>
-    </nav>
-
     <!-- Quick Navigation: Generative AI Lab -->
-    <nav class="quick-nav hidden" id="quickNav-genai" aria-label="Generative AI Experiments Index">
+    <nav class="quick-nav" id="quickNav-genai" aria-label="Generative AI Experiments Index">
       <a class="quick-link" href="#genai-exp-1">1. Local LLM</a>
       <a class="quick-link" href="#genai-exp-2">2. Text Similarity</a>
       <a class="quick-link" href="#genai-exp-3">3. Vector DB</a>
@@ -685,595 +668,8 @@
       <a class="quick-link" href="#genai-exp-10">10. Multi-Agent</a>
     </nav>
 
-    <!-- ==================== DEEP LEARNING LAB ==================== -->
-    <section class="lab-panel active" id="panel-dl" role="tabpanel" aria-label="Deep Learning Lab Experiments">
-      <div class="experiments-list">
-
-        <!-- DL Experiment 1 -->
-        <article class="exp-card" id="dl-exp-1" data-num="1" data-title="Forward Pass in NumPy">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 1</span>
-              <h2 class="exp-title">Forward Pass in NumPy</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import numpy as np
-
-X = np.array([[0,0], [0,1], [1,0], [1,1]])
-W1 = np.random.randn(2,3)
-W2 = np.random.randn(3,1)
-
-h = np.maximum(0, X @ W1)
-y = 1 / (1 + np.exp(-(h @ W2)))
-
-print(y)</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">[[0.5       ]
- [0.86370131]
- [0.81971456]
- [0.96957717]]</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 2 -->
-        <article class="exp-card" id="dl-exp-2" data-num="2" data-title="Backpropagation in NumPy">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 2</span>
-              <h2 class="exp-title">Backpropagation in NumPy</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import numpy as np
-
-X = np.array([[0,0],[0,1],[1,0],[1,1]])
-y = np.array([[0],[1],[1],[0]])
-
-W1 = np.random.randn(2,4)
-W2 = np.random.randn(4,1)
-
-sig = lambda x: 1/(1+np.exp(-x))
-
-for i in range(5001):
-    a = sig(X @ W1)
-    p = sig(a @ W2)
-
-    d2 = (p-y)*p*(1-p)
-    d1 = d2 @ W2.T * a*(1-a)
-
-    W2 -= 0.5 * a.T @ d2
-    W1 -= 0.5 * X.T @ d1
-
-    if i % 1000 == 0:
-        print(i, ((p-y)**2).mean())
-
-print(p.round(2))</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">0     0.2649
-1000  0.0092
-2000  0.0023
-3000  0.0012
-4000  0.0008
-5000  0.0006
-
-[[0.01]
- [0.98]
- [0.97]
- [0.03]]</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 3 -->
-        <article class="exp-card" id="dl-exp-3" data-num="3" data-title="Adam Optimizer from Scratch">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 3</span>
-              <h2 class="exp-title">Adam Optimizer from Scratch</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import numpy as np
-
-X = np.array([[0,0],[0,1],[1,0],[1,1]])
-y = np.array([[0],[1],[1],[0]])
-
-W = np.random.randn(2,1)
-m = np.zeros_like(W)
-v = np.zeros_like(W)
-
-for t in range(1, 2001):
-    p = 1/(1+np.exp(-(X @ W)))
-    g = X.T @ (p-y)
-
-    m = 0.9*m + 0.1*g
-    v = 0.999*v + 0.001*g**2
-
-    W -= 0.05*m/(np.sqrt(v)+1e-8)
-
-    if t % 500 == 0:
-        print(t, ((p-y)**2).mean())
-
-print(p.round(2))</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">500  0.0005
-1000 0.0001
-1500 0.00007
-2000 0.00004</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 4 -->
-        <article class="exp-card" id="dl-exp-4" data-num="4" data-title="PyTorch Gradient Verification">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 4</span>
-              <h2 class="exp-title">PyTorch Gradient Verification</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import torch
-
-x = torch.tensor([1.,2.,3.])
-w = torch.tensor([0.1,0.2,0.3], requires_grad=True)
-
-loss = (w @ x - 2)**2
-loss.backward()
-
-manual = 2*(w.detach() @ x - 2)*x
-
-print("PyTorch:", w.grad)
-print("Manual:", manual)
-print("Match:", torch.allclose(w.grad, manual))</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">PyTorch: tensor([-1.2000, -2.4000, -3.6000])
-Manual: tensor([-1.2000, -2.4000, -3.6000])
-Match: True</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 5 -->
-        <article class="exp-card" id="dl-exp-5" data-num="5" data-title="Modular PyTorch Project">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 5</span>
-              <h2 class="exp-title">Modular PyTorch Project</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128193; Python Code</span>
-              </div>
-              <div class="subblocks">
-                <div class="subfile" data-label="data.py">
-                  <div class="subfile-header">data.py</div>
-                  <pre><code class="language-python">import torch
-from torchvision import datasets, transforms
-
-def loader(train):
-    data = datasets.FashionMNIST(
-        "data", train=train, download=True,
-        transform=transforms.ToTensor()
-    )
-    return torch.utils.data.DataLoader(data, batch_size=64)</code></pre>
-                </div>
-                <div class="subfile" data-label="model.py">
-                  <div class="subfile-header">model.py</div>
-                  <pre><code class="language-python">import torch.nn as nn
-
-model = nn.Sequential(
-    nn.Flatten(),
-    nn.Linear(784, 128),
-    nn.ReLU(),
-    nn.Linear(128, 10)
-)</code></pre>
-                </div>
-                <div class="subfile" data-label="train.py">
-                  <div class="subfile-header">train.py</div>
-                  <pre><code class="language-python">import torch
-from data import loader
-from model import model
-
-opt = torch.optim.Adam(model.parameters())
-loss_fn = torch.nn.CrossEntropyLoss()
-
-for e in range(2):
-    total = 0
-    for x, y in loader(True):
-        opt.zero_grad()
-        loss = loss_fn(model(x), y)
-        loss.backward()
-        opt.step()
-        total += loss.item()
-
-    print("Epoch", e+1, "Loss", round(total/len(loader(True)), 4))</code></pre>
-                </div>
-                <div class="subfile" data-label="Run Command">
-                  <div class="subfile-header">Run Command</div>
-                  <pre><code class="language-python">%run train.py</code></pre>
-                </div>
-              </div>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">Epoch 1 Loss 0.548
-Epoch 2 Loss 0.4009</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 6 -->
-        <article class="exp-card" id="dl-exp-6" data-num="6" data-title="CNN for Image Classification">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 6</span>
-              <h2 class="exp-title">CNN for Image Classification</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import torch
-import torch.nn as nn
-from torchvision import datasets, transforms
-
-data = datasets.FashionMNIST(
-    "data", download=True, transform=transforms.ToTensor()
-)
-
-loader = torch.utils.data.DataLoader(data, batch_size=64)
-
-model = nn.Sequential(
-    nn.Conv2d(1,16,3,padding=1),
-    nn.ReLU(),
-    nn.MaxPool2d(2),
-    nn.Flatten(),
-    nn.Linear(16*14*14,10)
-)
-
-opt = torch.optim.Adam(model.parameters())
-
-for e in range(2):
-    for x,y in loader:
-        opt.zero_grad()
-        loss = nn.functional.cross_entropy(model(x),y)
-        loss.backward()
-        opt.step()
-
-    print("Epoch",e+1,"Loss",round(loss.item(),4))</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">Epoch 1 Loss 0.4884
-Epoch 2 Loss 0.3344</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 7 -->
-        <article class="exp-card" id="dl-exp-7" data-num="7" data-title="LSTM Sequence Modeling">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 7</span>
-              <h2 class="exp-title">LSTM Sequence Modeling</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import torch
-import torch.nn as nn
-
-s = torch.sin(torch.linspace(0,50,500))
-
-X = torch.stack([s[i:i+10] for i in range(490)]).unsqueeze(-1)
-y = s[10:]
-
-lstm = nn.LSTM(1,16,batch_first=True)
-fc = nn.Linear(16,1)
-
-opt = torch.optim.Adam(
-    list(lstm.parameters()) + list(fc.parameters()), 0.01
-)
-
-for e in range(101):
-    pred = fc(lstm(X)[0][:,-1]).squeeze()
-    loss = ((pred-y)**2).mean()
-
-    opt.zero_grad()
-    loss.backward()
-    opt.step()
-
-    if e % 20 == 0:
-        print(e, round(loss.item(),5))</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">Epoch 0   Loss 0.5996
-Epoch 20  Loss 0.05403
-Epoch 40  Loss 0.00569
-Epoch 60  Loss 0.00112
-Epoch 80  Loss 0.00036
-Epoch 100 Loss 0.00013</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 8 -->
-        <article class="exp-card" id="dl-exp-8" data-num="8" data-title="Training Monitoring and Visualization">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 8</span>
-              <h2 class="exp-title">Training Monitoring and Visualization</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import torch
-from torch.utils.tensorboard import SummaryWriter
-
-writer = SummaryWriter("runs")
-
-X = torch.randn(100,10)
-y = X.sum(1,keepdim=True)
-
-model = torch.nn.Linear(10,1)
-opt = torch.optim.SGD(model.parameters(),lr=0.1)
-
-for e in range(30):
-    loss = ((model(X)-y)**2).mean()
-
-    opt.zero_grad()
-    loss.backward()
-    opt.step()
-
-    writer.add_scalar("Loss",loss,e)
-
-    if e % 5 == 0:
-        print("Epoch",e,"Loss",round(loss.item(),4))
-
-writer.close()</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">Epoch 0  Loss 9.0317
-Epoch 5  Loss 1.1034
-Epoch 10 Loss 0.1977
-Epoch 15 Loss 0.0928
-Epoch 20 Loss 0.0447
-Epoch 25 Loss 0.0314</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 9 -->
-        <article class="exp-card" id="dl-exp-9" data-num="9" data-title="PyTorch Lightning Migration">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 9</span>
-              <h2 class="exp-title">PyTorch Lightning Migration</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import torch
-import pytorch_lightning as pl
-from torch.utils.data import DataLoader
-from torchvision import datasets, transforms
-
-class Lit(pl.LightningModule):
-    def __init__(self):
-        super().__init__()
-        self.net = torch.nn.Sequential(
-            torch.nn.Flatten(),
-            torch.nn.Linear(784,128),
-            torch.nn.ReLU(),
-            torch.nn.Linear(128,10)
-        )
-
-    def training_step(self,batch,i):
-        x,y = batch
-        loss = torch.nn.functional.cross_entropy(self.net(x),y)
-        return loss
-
-    def configure_optimizers(self):
-        return torch.optim.Adam(self.parameters())
-
-data = datasets.FashionMNIST(
-    "data",download=True,transform=transforms.ToTensor()
-)
-
-trainer = pl.Trainer(max_epochs=2)
-trainer.fit(Lit(),DataLoader(data,batch_size=64))</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">Trainer.fit stopped:
-max_epochs=2 reached.</code></pre>
-            </div>
-          </div>
-        </article>
-
-        <!-- DL Experiment 10 -->
-        <article class="exp-card" id="dl-exp-10" data-num="10" data-title="Transfer Learning with ResNet">
-          <div class="exp-header">
-            <div class="exp-title-wrap">
-              <span class="exp-num">Experiment 10</span>
-              <h2 class="exp-title">Transfer Learning with ResNet</h2>
-            </div>
-            <div class="exp-actions">
-              <button type="button" class="btn btn-primary copy-code-btn">Copy Code</button>
-              <button type="button" class="btn copy-output-btn">Copy Output</button>
-              <button type="button" class="btn copy-all-btn">Copy All</button>
-              <button type="button" class="btn toggle-btn" aria-expanded="true">Collapse</button>
-            </div>
-          </div>
-          <div class="exp-body">
-            <div class="section-box code-box">
-              <div class="box-bar">
-                <span class="box-label">&#128196; Python Code</span>
-              </div>
-              <pre><code class="language-python">import torch
-import torch.nn as nn
-from torchvision import datasets, transforms, models
-
-tf = transforms.Compose([
-    transforms.Resize(64),
-    transforms.Grayscale(3),
-    transforms.ToTensor()
-])
-
-data = datasets.FashionMNIST(
-    "data",download=True,transform=tf
-)
-
-loader = torch.utils.data.DataLoader(data,batch_size=64)
-
-model = models.resnet18(weights="DEFAULT")
-
-for p in model.parameters():
-    p.requires_grad = False
-
-model.fc = nn.Linear(512,10)
-
-opt = torch.optim.Adam(model.fc.parameters())
-
-for e in range(3):
-    for x,y in loader:
-        opt.zero_grad()
-        loss = nn.functional.cross_entropy(model(x),y)
-        loss.backward()
-        opt.step()
-
-    print("Epoch",e+1,"Loss",round(loss.item(),4))</code></pre>
-            </div>
-            <div class="section-box output-box">
-              <div class="box-bar">
-                <span class="box-label">&gt;_ Expected Output</span>
-              </div>
-              <pre><code class="output-code">Epoch 1 Loss 2.0636
-Epoch 2 Loss 1.5481
-Epoch 3 Loss 1.278</code></pre>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
     <!-- ==================== GENERATIVE AI LAB ==================== -->
-    <section class="lab-panel" id="panel-genai" role="tabpanel" aria-label="Generative AI Lab Experiments">
+    <section class="lab-panel active" id="panel-genai" aria-label="Generative AI Lab Experiments">
       <div class="experiments-list">
 
         <!-- GenAI Experiment 1 -->
@@ -1295,7 +691,22 @@ Epoch 3 Loss 1.278</code></pre>
               <div class="box-bar">
                 <span class="box-label">&#128196; Python Code</span>
               </div>
-              <pre><code class="language-python">import ollama
+              <pre><code class="language-python">
+!pip install -q ollama
+
+!sudo apt-get update &amp;&amp; sudo apt-get install -y zstd
+
+!curl -fsSL https://ollama.com/install.sh | sh
+
+
+import subprocess
+import time
+
+p = subprocess.Popen(["ollama", "serve"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+time.sleep(5)  
+
+!ollama pull llama3.2:3b
+import ollama
 
 res = ollama.chat(
     model="llama3.2:3b",
@@ -1308,8 +719,29 @@ print(res["message"]["content"])</code></pre>
               <div class="box-bar">
                 <span class="box-label">&gt;_ Expected Output</span>
               </div>
-              <pre><code class="output-code">Generative AI creates new content
-like text, images and code.</code></pre>
+              <pre><code class="output-code">GenAI refers to a type of artificial intelligence (AI) that uses genetic algorithms to optimize and evolve its performance. Genetic algorithms are inspired by the process of natural selection and genetics, where individuals with desirable traits are selected, bred, and mutated to create new, improved versions.
+
+In the context of AI, genetic algorithms are used to search for optimal solutions to complex problems, such as image recognition, natural language processing, or decision-making. The process involves creating a population of candidate solutions, evaluating their performance, and using selection, mutation, and crossover operators to generate new, improved solutions.
+
+GenAI has several advantages over traditional AI approaches, including:
+
+1. **Flexibility**: GenAI can be applied to a wide range of problems and domains, including those that are inherently complex or non-linear.
+2. **Robustness**: GenAI is often more robust to noise, outliers, and other forms of imperfection in the data.
+3. **Scalability**: GenAI can handle large amounts of data and complex problem spaces, making it suitable for big data and high-dimensional problems.
+
+GenAI is often used in applications such as:
+
+1. **Computer vision**: GenAI is used for image recognition, object detection, and segmentation.
+2. **Natural language processing**: GenAI is used for language modeling, sentiment analysis, and text generation.
+3. **Recommendation systems**: GenAI is used for personalized recommendations and content suggestion.
+4. **Robotics**: GenAI is used for control and navigation of robots.
+
+Some popular GenAI architectures include:
+
+1. **Evolutionary algorithms**: Such as genetic programming, evolutionary strategies, and evolution strategies.
+2. **Evolutionary neural networks**: Such as evolutionary deep neural networks and evolution neural networks.
+
+GenAI is still an emerging field, and researchers are actively exploring its potential and limitations.</code></pre>
             </div>
           </div>
         </article>
@@ -1347,9 +779,9 @@ print(cosine_similarity(v).round(2))</code></pre>
               <div class="box-bar">
                 <span class="box-label">&gt;_ Expected Output</span>
               </div>
-              <pre><code class="output-code">[[1.00 0.85 0.35]
- [0.85 1.00 0.30]
- [0.35 0.30 1.00]]</code></pre>
+              <pre><code class="output-code">[[1.   0.9  0.67]
+ [0.9  1.   0.54]
+ [0.67 0.54 1.  ]]</code></pre>
             </div>
           </div>
         </article>
@@ -1373,7 +805,9 @@ print(cosine_similarity(v).round(2))</code></pre>
               <div class="box-bar">
                 <span class="box-label">&#128196; Python Code</span>
               </div>
-              <pre><code class="language-python">import chromadb
+              <pre><code class="language-python">!pip install -q chromadb
+
+import chromadb
 
 db = chromadb.Client()
 col = db.get_or_create_collection("docs")
@@ -1414,7 +848,9 @@ print(res["documents"])</code></pre>
               <div class="box-bar">
                 <span class="box-label">&#128196; Python Code</span>
               </div>
-              <pre><code class="language-python">from langchain_text_splitters import RecursiveCharacterTextSplitter
+              <pre><code class="language-python">!pip install -q langchain-text-splitters
+
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 text = "AI creates content. RAG finds documents. Embeddings store meaning."
 
@@ -1431,9 +867,9 @@ for c in chunks:
               <div class="box-bar">
                 <span class="box-label">&gt;_ Expected Output</span>
               </div>
-              <pre><code class="output-code">AI creates content.
-RAG finds documents.
-Embeddings store meaning.</code></pre>
+              <pre><code class="output-code">AI creates content. RAG finds
+documents. Embeddings store
+meaning.</code></pre>
             </div>
           </div>
         </article>
@@ -1475,7 +911,7 @@ print(res["message"]["content"])</code></pre>
               <div class="box-bar">
                 <span class="box-label">&gt;_ Expected Output</span>
               </div>
-              <pre><code class="output-code">ChromaDB is a vector database.</code></pre>
+              <pre><code class="output-code">I couldn't find any information on ChromaDB being a well-known vector database. However, I found that ChromaDB is actually a vector database that is part of the Apache OpenSearch project.</code></pre>
             </div>
           </div>
         </article>
@@ -1499,7 +935,9 @@ print(res["message"]["content"])</code></pre>
               <div class="box-bar">
                 <span class="box-label">&#128196; Python Code</span>
               </div>
-              <pre><code class="language-python">from rank_bm25 import BM25Okapi
+              <pre><code class="language-python">!pip install -q rank-bm25
+
+from rank_bm25 import BM25Okapi
 
 docs = [
     "Python is a programming language",
@@ -1565,7 +1003,7 @@ chat("What is my name?")</code></pre>
               <div class="box-bar">
                 <span class="box-label">&gt;_ Expected Output</span>
               </div>
-              <pre><code class="output-code">Nice to meet you, Ravi!
+              <pre><code class="output-code">Namaste Ravi! How can I assist you today?
 Your name is Ravi.</code></pre>
             </div>
           </div>
@@ -1609,7 +1047,7 @@ print("Best match:", docs[scores.argmax()])</code></pre>
               <div class="box-bar">
                 <span class="box-label">&gt;_ Expected Output</span>
               </div>
-              <pre><code class="output-code">Similarity: [[0.75 0.20]]
+              <pre><code class="output-code">Similarity: [[0.54 0.08]]
 Best match: RAG retrieves documents</code></pre>
             </div>
           </div>
@@ -1649,7 +1087,12 @@ print(agent("What is 25 * 4 + 10?"))</code></pre>
               <div class="box-bar">
                 <span class="box-label">&gt;_ Expected Output</span>
               </div>
-              <pre><code class="output-code">25 * 4 + 10 = 110</code></pre>
+              <pre><code class="output-code">To solve the equation, follow the order of operations (PEMDAS):
+
+1. Multiply 25 and 4: 25 * 4 = 100
+2. Add 10: 100 + 10 = 110
+
+The final answer is 110.</code></pre>
             </div>
           </div>
         </article>
@@ -1700,11 +1143,45 @@ print("Reviewer:", c)</code></pre>
               <div class="box-bar">
                 <span class="box-label">&gt;_ Expected Output</span>
               </div>
-              <pre><code class="output-code">Researcher: RAG reduces hallucination.
+              <pre><code class="output-code">Researcher: RAG (Reactive Aggregate Gravel) is a type of material used in construction, particularly in pavement construction. The benefits of RAG include:
 
-Writer: RAG uses documents to answer questions.
+1. **Improved Skid Resistance**: RAG has a high skid resistance, which is essential for ensuring the safety of vehicles, especially on wet or slippery surfaces.
+2. **Increased Durability**: RAG is more durable than other types of gravel and aggregate materials, which means it can withstand the wear and tear of heavy traffic and harsh weather conditions.
+3. **Better Load-Carrying Capacity**: RAG has a high load-carrying capacity, which makes it an ideal material for high-traffic areas such as highways and airports.
+4. **Improved Compaction**: RAG compacts more easily than other types of gravel and aggregate materials, which reduces the need for additional compaction measures.
+5. **Reduced Maintenance**: RAG requires less maintenance than other types of pavement materials, as it is less prone to potholes, cracks, and other forms of deterioration.
+6. **Enhanced Safety**: RAG's high skid resistance and durability make it an essential material for safety-critical applications such as airport runways and highway intersections.
+7. **Improved Environmental Performance**: RAG is a more environmentally friendly material than other types of aggregate materials, as it requires less energy to produce and transport.
+8. **Increased Cost-Effectiveness**: RAG is a cost-effective material compared to other types of pavement materials, as it can reduce maintenance and repair costs over the long term.
+9. **Improved Thermal Performance**: RAG has improved thermal performance compared to other types of gravel and aggregate materials, which reduces the risk of pavement damage caused by temperature fluctuations.
+10. **Enhanced Aesthetics**: RAG can be colored and finished to match the desired appearance of the pavement, making it an attractive option for high-profile construction projects.
 
-Reviewer: Add a real-world example.</code></pre>
+Overall, RAG offers a range of benefits that make it an attractive material for pavement construction, particularly in high-traffic and safety-critical applications.
+Writer: As a writer, I'd like to expand on the benefits of Reactive Aggregate Gravel (RAG) in pavement construction, highlighting its unique advantages and how it can contribute to the sustainability and safety of infrastructure.
+
+**The Benefits of RAG**
+
+1. **Improved Skid Resistance**: RAG's high skid resistance is critical for ensuring the safety of vehicles, especially on wet or slippery surfaces. This feature is particularly important for airport runways, highway intersections, and other safety-critical applications.
+2. **Increased Durability**: RAG's high durability means it can withstand the wear and tear of heavy traffic and harsh weather conditions, reducing the need for frequent maintenance and repairs.
+3. **Better Load-Carrying Capacity**: RAG's high load-carrying capacity makes it an ideal material for high-traffic areas, such as highways and airports, where heavy loads and frequent traffic volume are common.
+4. **Improved Compaction**: RAG's compaction properties make it easier to achieve a stable and even base, reducing the need for additional compaction measures and minimizing the risk of settlement or potholes.
+5. **Reduced Maintenance**: RAG's low maintenance requirements make it an attractive option for projects where budget constraints are a concern. By reducing the need for frequent repairs and maintenance, RAG can help extend the lifespan of pavements and reduce costs.
+
+**Sustainability and Environmental Benefits**
+
+1. **Environmental Performance**: RAG is a more environmentally friendly material than other types of aggregate materials, as it requires less energy to produce and transport.
+2. **Carbon Footprint Reduction**: By using RAG, construction projects can reduce their carbon footprint, contributing to a more sustainable and environmentally conscious infrastructure.
+3. **Waste Reduction**: RAG's durability and long lifespan mean it can reduce the amount of waste generated by pavement construction and maintenance, minimizing the environmental impact of construction projects.
+
+**Enhanced Safety and Performance**
+
+1. **Improved Thermal Performance**: RAG's improved thermal performance reduces the risk of pavement damage caused by temperature fluctuations, ensuring a stable and even surface.
+2. **Enhanced Safety**: RAG's high skid resistance and durability make it an essential material for safety-critical applications, ensuring the safety of vehicles and pedestrians.
+3. **Increased Cost-Effectiveness**: RAG's cost-effectiveness means it can reduce maintenance and repair costs over the long term, making it an attractive option for projects with budget constraints.
+
+**Conclusion**
+
+Reactive Aggregate Gravel (RAG) offers a range of benefits that make it an attractive material for pavement construction, particularly in high-traffic and safety-critical applications. Its high skid resistance, durability, and load-carrying capacity make it an ideal material for ensuring the safety and stability of pavements. Additionally, RAG's sustainability and environmental benefits make it an attractive option for construction projects seeking to minimize their environmental footprint.</code></pre>
             </div>
           </div>
         </article>
@@ -1885,35 +1362,16 @@ Reviewer: Add a real-world example.</code></pre>
         });
       });
 
-      var activeLab = "dl";
-      var labMeta = {
-        dl: {
-          title: "Deep Learning Lab",
-          subtitle: "Code & Output"
-        },
-        genai: {
-          title: "Generative AI Lab",
-          subtitle: "Code & Output"
-        }
-      };
-
-      var labTitleEl = document.getElementById("labTitle");
-      var labSubtitleEl = document.getElementById("labSubtitle");
       var searchInput = document.getElementById("searchInput");
       var matchCount = document.getElementById("matchCount");
       var emptyState = document.getElementById("emptyState");
-      var switchButtons = document.querySelectorAll(".lab-switch-btn");
-
-      function getActivePanel() {
-        return document.getElementById("panel-" + activeLab);
-      }
+      var cards = document.querySelectorAll("#panel-genai .exp-card");
 
       function applySearch() {
         var q = searchInput.value.trim().toLowerCase();
         var visible = 0;
-        var activeCards = getActivePanel().querySelectorAll(".exp-card");
 
-        activeCards.forEach(function (card) {
+        cards.forEach(function (card) {
           var num = card.getAttribute("data-num");
           var title = card.getAttribute("data-title").toLowerCase();
           var text = "experiment " + num + " " + title;
@@ -1928,45 +1386,14 @@ Reviewer: Add a real-world example.</code></pre>
         emptyState.classList.toggle("visible", visible === 0);
       }
 
-      function switchLab(target) {
-        if (!labMeta[target]) {
-          return;
-        }
-        activeLab = target;
-
-        document.body.classList.toggle("mode-genai", target === "genai");
-        labTitleEl.textContent = labMeta[target].title;
-        labSubtitleEl.textContent = labMeta[target].subtitle;
-
-        switchButtons.forEach(function (btn) {
-          var isActive = btn.getAttribute("data-target") === target;
-          btn.classList.toggle("active", isActive);
-          btn.setAttribute("aria-selected", String(isActive));
-        });
-
-        document.getElementById("panel-dl").classList.toggle("active", target === "dl");
-        document.getElementById("panel-genai").classList.toggle("active", target === "genai");
-        document.getElementById("quickNav-dl").classList.toggle("hidden", target !== "dl");
-        document.getElementById("quickNav-genai").classList.toggle("hidden", target !== "genai");
-
-        applySearch();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      switchButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          switchLab(btn.getAttribute("data-target"));
-        });
-      });
-
       document.getElementById("showAllBtn").addEventListener("click", function () {
-        getActivePanel().querySelectorAll(".exp-card").forEach(function (card) {
+        cards.forEach(function (card) {
           setCollapsed(card, false);
         });
       });
 
       document.getElementById("collapseAllBtn").addEventListener("click", function () {
-        getActivePanel().querySelectorAll(".exp-card").forEach(function (card) {
+        cards.forEach(function (card) {
           setCollapsed(card, true);
         });
       });
@@ -1975,4 +1402,5 @@ Reviewer: Add a real-world example.</code></pre>
     })();
   </script>
 </body>
+
 </html>
